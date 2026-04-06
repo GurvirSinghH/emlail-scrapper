@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maps Lead Extractor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <h1>Maps Lead Extractor</h1>
+        <p class="hint">
+          Open a Google Maps search results page first, then run the extractor.
+        </p>
+
+        <label class="field">
+          <span>Listings to capture</span>
+          <input id="maxListings" type="number" min="1" max="500" value="50" />
+        </label>
+
+        <label class="field">
+          <span>Website crawl depth</span>
+          <input id="maxDepth" type="number" min="0" max="2" value="1" />
+        </label>
+
+        <label class="field">
+          <span>Pages per website</span>
+          <input id="maxPages" type="number" min="1" max="20" value="6" />
+        </label>
+
+        <label class="field checkbox">
+          <input id="sameHostOnly" type="checkbox" checked />
+          <span>Keep website crawl on same host</span>
+        </label>
+
+        <div class="actions">
+          <button id="startButton" class="primary">Start</button>
+          <button id="stopButton">Stop</button>
+          <button id="exportButton">Export CSV</button>
+          <button id="clearButton">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="status-row">
+          <strong>Status</strong>
+          <span id="statusText">Idle</span>
+        </div>
+        <div class="status-row">
+          <strong>Listings</strong>
+          <span id="listingCount">0</span>
+        </div>
+        <div class="status-row">
+          <strong>With emails</strong>
+          <span id="emailCount">0</span>
+        </div>
+        <div class="status-row">
+          <strong>Updated</strong>
+          <span id="updatedAt">Never</span>
+        </div>
+        <pre id="logOutput" class="log"></pre>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
